@@ -1,0 +1,98 @@
+:root {
+  color-scheme: light dark;
+  font: 13px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: CanvasText;
+  background: Canvas;
+}
+
+.picker {
+  padding: 10px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 2px 4px 8px;
+  color: CanvasText;
+}
+
+.header span {
+  color: GrayText;
+  font-size: 11px;
+}
+
+.tabs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tab {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  padding: 7px;
+  text-align: left;
+  color: CanvasText;
+  background: transparent;
+  cursor: default;
+}
+
+.tab:focus,
+.tab:hover,
+.tab.is-selected {
+  outline: none;
+  background: SelectedItem;
+  color: SelectedItemText;
+}
+
+.favicon {
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+}
+
+.favicon.placeholder {
+  border-radius: 4px;
+  background: color-mix(in srgb, CanvasText 18%, transparent);
+}
+
+.title,
+.url {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.url {
+  margin-top: 2px;
+  color: GrayText;
+  font-size: 11px;
+}
+
+.tab:focus .url,
+.tab:hover .url,
+.tab.is-selected .url {
+  color: SelectedItemText;
+  opacity: 0.8;
+}
+
+.empty {
+  margin: 6px 4px 2px;
+  color: GrayText;
+}
