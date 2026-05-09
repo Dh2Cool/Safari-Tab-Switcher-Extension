@@ -3,7 +3,7 @@
   "name": "Recent Tabs for Safari",
   "version": "0.1.0",
   "description": "Switch Safari tabs by most-recently-used order.",
-  "permissions": ["tabs"],
+  "permissions": ["tabs", "storage"],
   "background": {
     "scripts": [
       "background/mruTracker.js",
@@ -11,6 +11,14 @@
     ],
     "persistent": false
   },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["overlay/overlay.css"],
+      "js": ["overlay/overlay.js"],
+      "run_at": "document_idle"
+    }
+  ],
   "browser_action": {
     "default_title": "Recent Tabs",
     "default_popup": "popup/popup.html"
@@ -18,7 +26,7 @@
   "commands": {
     "show-recent-tabs": {
       "suggested_key": {
-        "mac": "MacCtrl+`"
+        "mac": "MacCtrl+E"
       },
       "description": "Show recent Safari tabs"
     }

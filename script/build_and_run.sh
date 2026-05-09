@@ -6,7 +6,7 @@ cd "$ROOT_DIR"
 
 npm test
 
-if ! xcrun safari-web-extension-converter --help >/dev/null 2>&1; then
+if ! xcrun --find safari-web-extension-converter >/dev/null 2>&1; then
   echo "safari-web-extension-converter is not available. Install/open Xcode and enable Safari developer tools."
   exit 0
 fi
@@ -15,6 +15,9 @@ xcrun safari-web-extension-converter \
   --project-location "$ROOT_DIR" \
   --app-name "SafariRecentTabs" \
   --bundle-identifier "dev.dhruvshetty.SafariRecentTabs" \
+  --macos-only \
+  --no-prompt \
+  --no-open \
   --force \
   "$ROOT_DIR/Extension"
 

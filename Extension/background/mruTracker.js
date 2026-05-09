@@ -72,6 +72,37 @@
         .slice(0, limit);
     }
 
+    function snapshot() {
+      const output = {};
+      for (const [windowId, list] of tabsByWindow.entries()) {
+        output[String(windowId)] = [...list];
+      }
+
+      return output;
+    }
+
+    function loadSnapshot(snapshotValue) {
+      tabsByWindow.clear();
+      if (!snapshotValue || typeof snapshotValue !== "object" || Array.isArray(snapshotValue)) {
+        return;
+      }
+
+      for (const [windowIdValue, tabIds] of Object.entries(snapshotValue)) {
+        const windowId = Number(windowIdValue);
+        if (!Number.isInteger(windowId) || !Array.isArray(tabIds)) {
+          continue;
+        }
+
+        const cleanTabIds = tabIds
+          .filter((tabId) => Number.isInteger(tabId))
+          .slice(0, limit);
+
+        if (cleanTabIds.length > 0) {
+          tabsByWindow.set(windowId, cleanTabIds);
+        }
+      }
+    }
+
     async function hydrateRecentTabs({ windowId, currentTabId, getTab }) {
       if (typeof getTab !== "function") {
         throw new TypeError("hydrateRecentTabs requires getTab");
@@ -105,7 +136,9 @@
       removeTab,
       getTabIdsForWindow,
       getRecentTabIds,
-      hydrateRecentTabs
+      hydrateRecentTabs,
+      snapshot,
+      loadSnapshot
     };
   }
 

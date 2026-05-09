@@ -7,11 +7,11 @@ Safari Recent Tabs is a Safari Web Extension prototype for switching tabs by mos
 - Tracks up to five recently active tabs per Safari window.
 - Shows recent tabs in the toolbar popup with title, domain, and favicon.
 - Activates the selected recent tab.
-- Provides a `show-recent-tabs` command that switches to the previous MRU tab.
+- Provides a `show-recent-tabs` command that opens an in-page overlay chooser.
 
 ## Shortcut note
 
-The intended shortcut is Control-Backtick on macOS, declared as `MacCtrl+\`` in the manifest. Safari may reject or ignore some shortcuts that conflict with browser/system behavior. If that happens, open Safari extension settings and assign a compatible shortcut.
+The extension ships with `Control+E` (`MacCtrl+E`) as the default command shortcut. Safari may reject or ignore some shortcuts that conflict with browser/system behavior. If that happens, open Safari extension settings and assign a compatible shortcut.
 
 ## Test
 
@@ -29,6 +29,6 @@ Run:
 
 The script runs tests first. If `xcrun safari-web-extension-converter` is available, it generates or updates an Xcode project in `SafariRecentTabs/`. Open that project in Xcode, build the host app, and enable the extension in Safari.
 
-## Current limitation
+## Overlay behavior
 
-Version 1 uses Safari Web Extension UI instead of a true Command-Tab-style overlay. If the popup feels too constrained, the next version should add a native macOS helper app for a floating overlay.
+Using the command shortcut opens a chooser overlay on the current page. Press `Tab` repeatedly to cycle in MRU order, use `Shift+Tab` to reverse, then release `Tab` or `Shift` to activate the highlighted tab. Press `Escape` to dismiss.

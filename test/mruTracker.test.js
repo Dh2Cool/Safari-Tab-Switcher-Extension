@@ -63,3 +63,29 @@ test("hydrateRecentTabs drops stale tabs and preserves MRU order", async () => {
   assert.deepEqual(hydrated.map((tab) => tab.id), [41]);
   assert.deepEqual(tracker.getTabIdsForWindow(1), [43, 41]);
 });
+
+test("snapshot and loadSnapshot round-trip tracked windows", () => {
+  const tracker = createMruTracker({ limit: 5 });
+  tracker.recordActivation({ windowId: 1, tabId: 51 });
+  tracker.recordActivation({ windowId: 1, tabId: 52 });
+  tracker.recordActivation({ windowId: 2, tabId: 61 });
+
+  const restored = createMruTracker({ limit: 5 });
+  restored.loadSnapshot(tracker.snapshot());
+
+  assert.deepEqual(restored.getTabIdsForWindow(1), [52, 51]);
+  assert.deepEqual(restored.getTabIdsForWindow(2), [61]);
+});
+
+test("loadSnapshot ignores invalid values and caps restored lists", () => {
+  const tracker = createMruTracker({ limit: 3 });
+
+  tracker.loadSnapshot({
+    "1": [71, "bad", 72, 73, 74],
+    nope: [81],
+    "2": "bad"
+  });
+
+  assert.deepEqual(tracker.getTabIdsForWindow(1), [71, 72, 73]);
+  assert.deepEqual(tracker.getTabIdsForWindow(2), []);
+});
