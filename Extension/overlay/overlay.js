@@ -65,7 +65,6 @@ function renderList() {
   recentTabs.forEach((tab, index) => {
     const item = document.createElement("li");
     const button = document.createElement("button");
-    const indexBadge = document.createElement("span");
     const text = document.createElement("span");
     const title = document.createElement("span");
     const url = document.createElement("span");
@@ -73,9 +72,6 @@ function renderList() {
     button.type = "button";
     button.className = `safari-recent-tabs-item${index === selectedIndex ? " is-selected" : ""}`;
     button.addEventListener("click", () => activateTab(tab.id));
-
-    indexBadge.className = "safari-recent-tabs-index";
-    indexBadge.textContent = String(index + 1);
 
     text.className = "safari-recent-tabs-text";
 
@@ -86,7 +82,7 @@ function renderList() {
     url.textContent = getHostname(tab.url);
 
     text.append(title, url);
-    button.append(indexBadge, createFavicon(tab), text);
+    button.append(createFavicon(tab), text);
     item.append(button);
     list.append(item);
   });
@@ -117,7 +113,7 @@ function showOverlay(tabs) {
     <section id="safari-recent-tabs-panel" role="dialog" aria-label="Recent tabs chooser">
       <header id="safari-recent-tabs-header">
         <strong id="safari-recent-tabs-title">Recent Tabs</strong>
-        <span>Tab cycles | Shift+Tab cycles back | Release Tab/Shift to open | Esc to close</span>
+        <span>Hold Ctrl and tap E to cycle | Release Ctrl to switch | Esc closes</span>
       </header>
       <ol id="safari-recent-tabs-list"></ol>
     </section>
@@ -137,7 +133,8 @@ function showOverlay(tabs) {
       return;
     }
 
-    if (event.key === "Tab") {
+    const key = event.key.toLowerCase();
+    if (event.ctrlKey && key === "e") {
       event.preventDefault();
       cycleGestureActive = true;
       moveSelection(event.shiftKey ? -1 : 1);
@@ -180,7 +177,7 @@ function showOverlay(tabs) {
       return;
     }
 
-    if (cycleGestureActive && (event.key === "Tab" || event.key === "Shift")) {
+    if (cycleGestureActive && event.key === "Control") {
       event.preventDefault();
       cycleGestureActive = false;
       activateTab(recentTabs[selectedIndex].id);
@@ -192,10 +189,26 @@ function showOverlay(tabs) {
   renderList();
 }
 
+function cycleOrOpen(tabs) {
+  const nextTabs = Array.isArray(tabs) ? tabs : [];
+  if (!nextTabs.length) {
+    return;
+  }
+
+  if (!overlayRoot) {
+    showOverlay(nextTabs);
+    return;
+  }
+
+  recentTabs = nextTabs;
+  cycleGestureActive = true;
+  moveSelection(1);
+}
+
 extensionApi.runtime.onMessage.addListener((message) => {
   if (!message || message.type !== "showRecentTabsOverlay") {
     return;
   }
 
-  showOverlay(message.tabs);
+  cycleOrOpen(message.tabs);
 });

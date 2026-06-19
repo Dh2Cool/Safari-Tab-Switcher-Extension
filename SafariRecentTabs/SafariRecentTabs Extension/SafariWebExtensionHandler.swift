@@ -2,7 +2,7 @@
 //  SafariWebExtensionHandler.swift
 //  SafariRecentTabs Extension
 //
-//  Created by Dhruv Shetty on 5/8/26.
+//  Created by Dhruv Shetty on 6/18/26.
 //
 
 import SafariServices
