@@ -7,40 +7,40 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		281B60852FAEFEBE00A8BC91 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 281B60842FAEFEBE00A8BC91 /* AppDelegate.swift */; };
-		281B60892FAEFEBE00A8BC91 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 281B60872FAEFEBE00A8BC91 /* Main.html */; };
-		281B608B2FAEFEBE00A8BC91 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 281B608A2FAEFEBE00A8BC91 /* Icon.png */; };
-		281B608D2FAEFEBE00A8BC91 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 281B608C2FAEFEBE00A8BC91 /* Style.css */; };
-		281B608F2FAEFEBE00A8BC91 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 281B608E2FAEFEBE00A8BC91 /* Script.js */; };
-		281B60912FAEFEBE00A8BC91 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 281B60902FAEFEBE00A8BC91 /* ViewController.swift */; };
-		281B60942FAEFEBE00A8BC91 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 281B60922FAEFEBE00A8BC91 /* Main.storyboard */; };
-		281B60962FAEFEBF00A8BC91 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 281B60952FAEFEBF00A8BC91 /* Assets.xcassets */; };
-		281B609D2FAEFEBF00A8BC91 /* SafariRecentTabs Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 281B609C2FAEFEBF00A8BC91 /* SafariRecentTabs Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		281B60A22FAEFEBF00A8BC91 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 281B60A12FAEFEBF00A8BC91 /* SafariWebExtensionHandler.swift */; };
-		281B60B22FAEFEBF00A8BC91 /* background in Resources */ = {isa = PBXBuildFile; fileRef = 281B60AE2FAEFEBF00A8BC91 /* background */; };
-		281B60B32FAEFEBF00A8BC91 /* popup in Resources */ = {isa = PBXBuildFile; fileRef = 281B60AF2FAEFEBF00A8BC91 /* popup */; };
-		281B60B42FAEFEBF00A8BC91 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 281B60B02FAEFEBF00A8BC91 /* manifest.json */; };
-		281B60B52FAEFEBF00A8BC91 /* overlay in Resources */ = {isa = PBXBuildFile; fileRef = 281B60B12FAEFEBF00A8BC91 /* overlay */; };
+		2828B2492FE507A3003ADA47 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2828B2482FE507A3003ADA47 /* AppDelegate.swift */; };
+		2828B24D2FE507A3003ADA47 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 2828B24B2FE507A3003ADA47 /* Main.html */; };
+		2828B24F2FE507A3003ADA47 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 2828B24E2FE507A3003ADA47 /* Icon.png */; };
+		2828B2512FE507A3003ADA47 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 2828B2502FE507A3003ADA47 /* Style.css */; };
+		2828B2532FE507A3003ADA47 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 2828B2522FE507A3003ADA47 /* Script.js */; };
+		2828B2552FE507A3003ADA47 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2828B2542FE507A3003ADA47 /* ViewController.swift */; };
+		2828B2582FE507A3003ADA47 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 2828B2562FE507A3003ADA47 /* Main.storyboard */; };
+		2828B25A2FE507A4003ADA47 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2828B2592FE507A4003ADA47 /* Assets.xcassets */; };
+		2828B2612FE507A4003ADA47 /* SafariRecentTabs Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2828B2602FE507A4003ADA47 /* SafariRecentTabs Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		2828B2662FE507A4003ADA47 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2828B2652FE507A4003ADA47 /* SafariWebExtensionHandler.swift */; };
+		2828B2762FE507A4003ADA47 /* background in Resources */ = {isa = PBXBuildFile; fileRef = 2828B2722FE507A4003ADA47 /* background */; };
+		2828B2772FE507A4003ADA47 /* popup in Resources */ = {isa = PBXBuildFile; fileRef = 2828B2732FE507A4003ADA47 /* popup */; };
+		2828B2782FE507A4003ADA47 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 2828B2742FE507A4003ADA47 /* manifest.json */; };
+		2828B2792FE507A4003ADA47 /* overlay in Resources */ = {isa = PBXBuildFile; fileRef = 2828B2752FE507A4003ADA47 /* overlay */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		281B609E2FAEFEBF00A8BC91 /* PBXContainerItemProxy */ = {
+		2828B2622FE507A4003ADA47 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 281B60792FAEFEBE00A8BC91 /* Project object */;
+			containerPortal = 2828B23D2FE507A3003ADA47 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 281B609B2FAEFEBF00A8BC91;
+			remoteGlobalIDString = 2828B25F2FE507A4003ADA47;
 			remoteInfo = "SafariRecentTabs Extension";
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		281B60A92FAEFEBF00A8BC91 /* Embed Foundation Extensions */ = {
+		2828B26D2FE507A4003ADA47 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				281B609D2FAEFEBF00A8BC91 /* SafariRecentTabs Extension.appex in Embed Foundation Extensions */,
+				2828B2612FE507A4003ADA47 /* SafariRecentTabs Extension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -48,34 +48,34 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		281B60812FAEFEBE00A8BC91 /* SafariRecentTabs.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SafariRecentTabs.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		281B60842FAEFEBE00A8BC91 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		281B60882FAEFEBE00A8BC91 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
-		281B608A2FAEFEBE00A8BC91 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
-		281B608C2FAEFEBE00A8BC91 /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
-		281B608E2FAEFEBE00A8BC91 /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
-		281B60902FAEFEBE00A8BC91 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
-		281B60932FAEFEBE00A8BC91 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
-		281B60952FAEFEBF00A8BC91 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		281B60972FAEFEBF00A8BC91 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		281B609C2FAEFEBF00A8BC91 /* SafariRecentTabs Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "SafariRecentTabs Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
-		281B60A12FAEFEBF00A8BC91 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
-		281B60A32FAEFEBF00A8BC91 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		281B60AE2FAEFEBF00A8BC91 /* background */ = {isa = PBXFileReference; lastKnownFileType = folder; name = background; path = ../../Extension/background; sourceTree = "<group>"; };
-		281B60AF2FAEFEBF00A8BC91 /* popup */ = {isa = PBXFileReference; lastKnownFileType = folder; name = popup; path = ../../Extension/popup; sourceTree = "<group>"; };
-		281B60B02FAEFEBF00A8BC91 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../Extension/manifest.json; sourceTree = "<group>"; };
-		281B60B12FAEFEBF00A8BC91 /* overlay */ = {isa = PBXFileReference; lastKnownFileType = folder; name = overlay; path = ../../Extension/overlay; sourceTree = "<group>"; };
+		2828B2452FE507A3003ADA47 /* SafariRecentTabs.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SafariRecentTabs.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2828B2482FE507A3003ADA47 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		2828B24C2FE507A3003ADA47 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		2828B24E2FE507A3003ADA47 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		2828B2502FE507A3003ADA47 /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		2828B2522FE507A3003ADA47 /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		2828B2542FE507A3003ADA47 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		2828B2572FE507A3003ADA47 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		2828B2592FE507A4003ADA47 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		2828B25B2FE507A4003ADA47 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		2828B2602FE507A4003ADA47 /* SafariRecentTabs Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "SafariRecentTabs Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		2828B2652FE507A4003ADA47 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		2828B2672FE507A4003ADA47 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		2828B2722FE507A4003ADA47 /* background */ = {isa = PBXFileReference; lastKnownFileType = folder; name = background; path = ../../Extension/background; sourceTree = "<group>"; };
+		2828B2732FE507A4003ADA47 /* popup */ = {isa = PBXFileReference; lastKnownFileType = folder; name = popup; path = ../../Extension/popup; sourceTree = "<group>"; };
+		2828B2742FE507A4003ADA47 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../Extension/manifest.json; sourceTree = "<group>"; };
+		2828B2752FE507A4003ADA47 /* overlay */ = {isa = PBXFileReference; lastKnownFileType = folder; name = overlay; path = ../../Extension/overlay; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		281B607E2FAEFEBE00A8BC91 /* Frameworks */ = {
+		2828B2422FE507A3003ADA47 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		281B60992FAEFEBF00A8BC91 /* Frameworks */ = {
+		2828B25D2FE507A4003ADA47 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -85,65 +85,65 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		281B60782FAEFEBE00A8BC91 = {
+		2828B23C2FE507A3003ADA47 = {
 			isa = PBXGroup;
 			children = (
-				281B60832FAEFEBE00A8BC91 /* SafariRecentTabs */,
-				281B60A02FAEFEBF00A8BC91 /* SafariRecentTabs Extension */,
-				281B60822FAEFEBE00A8BC91 /* Products */,
+				2828B2472FE507A3003ADA47 /* SafariRecentTabs */,
+				2828B2642FE507A4003ADA47 /* SafariRecentTabs Extension */,
+				2828B2462FE507A3003ADA47 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		281B60822FAEFEBE00A8BC91 /* Products */ = {
+		2828B2462FE507A3003ADA47 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				281B60812FAEFEBE00A8BC91 /* SafariRecentTabs.app */,
-				281B609C2FAEFEBF00A8BC91 /* SafariRecentTabs Extension.appex */,
+				2828B2452FE507A3003ADA47 /* SafariRecentTabs.app */,
+				2828B2602FE507A4003ADA47 /* SafariRecentTabs Extension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		281B60832FAEFEBE00A8BC91 /* SafariRecentTabs */ = {
+		2828B2472FE507A3003ADA47 /* SafariRecentTabs */ = {
 			isa = PBXGroup;
 			children = (
-				281B60842FAEFEBE00A8BC91 /* AppDelegate.swift */,
-				281B60902FAEFEBE00A8BC91 /* ViewController.swift */,
-				281B60922FAEFEBE00A8BC91 /* Main.storyboard */,
-				281B60952FAEFEBF00A8BC91 /* Assets.xcassets */,
-				281B60972FAEFEBF00A8BC91 /* Info.plist */,
-				281B60862FAEFEBE00A8BC91 /* Resources */,
+				2828B2482FE507A3003ADA47 /* AppDelegate.swift */,
+				2828B2542FE507A3003ADA47 /* ViewController.swift */,
+				2828B2562FE507A3003ADA47 /* Main.storyboard */,
+				2828B2592FE507A4003ADA47 /* Assets.xcassets */,
+				2828B25B2FE507A4003ADA47 /* Info.plist */,
+				2828B24A2FE507A3003ADA47 /* Resources */,
 			);
 			path = SafariRecentTabs;
 			sourceTree = "<group>";
 		};
-		281B60862FAEFEBE00A8BC91 /* Resources */ = {
+		2828B24A2FE507A3003ADA47 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				281B60872FAEFEBE00A8BC91 /* Main.html */,
-				281B608A2FAEFEBE00A8BC91 /* Icon.png */,
-				281B608C2FAEFEBE00A8BC91 /* Style.css */,
-				281B608E2FAEFEBE00A8BC91 /* Script.js */,
+				2828B24B2FE507A3003ADA47 /* Main.html */,
+				2828B24E2FE507A3003ADA47 /* Icon.png */,
+				2828B2502FE507A3003ADA47 /* Style.css */,
+				2828B2522FE507A3003ADA47 /* Script.js */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
 		};
-		281B60A02FAEFEBF00A8BC91 /* SafariRecentTabs Extension */ = {
+		2828B2642FE507A4003ADA47 /* SafariRecentTabs Extension */ = {
 			isa = PBXGroup;
 			children = (
-				281B60AD2FAEFEBF00A8BC91 /* Resources */,
-				281B60A12FAEFEBF00A8BC91 /* SafariWebExtensionHandler.swift */,
-				281B60A32FAEFEBF00A8BC91 /* Info.plist */,
+				2828B2712FE507A4003ADA47 /* Resources */,
+				2828B2652FE507A4003ADA47 /* SafariWebExtensionHandler.swift */,
+				2828B2672FE507A4003ADA47 /* Info.plist */,
 			);
 			path = "SafariRecentTabs Extension";
 			sourceTree = "<group>";
 		};
-		281B60AD2FAEFEBF00A8BC91 /* Resources */ = {
+		2828B2712FE507A4003ADA47 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				281B60AE2FAEFEBF00A8BC91 /* background */,
-				281B60AF2FAEFEBF00A8BC91 /* popup */,
-				281B60B02FAEFEBF00A8BC91 /* manifest.json */,
-				281B60B12FAEFEBF00A8BC91 /* overlay */,
+				2828B2722FE507A4003ADA47 /* background */,
+				2828B2732FE507A4003ADA47 /* popup */,
+				2828B2742FE507A4003ADA47 /* manifest.json */,
+				2828B2752FE507A4003ADA47 /* overlay */,
 			);
 			name = Resources;
 			path = "SafariRecentTabs Extension";
@@ -152,34 +152,34 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		281B60802FAEFEBE00A8BC91 /* SafariRecentTabs */ = {
+		2828B2442FE507A3003ADA47 /* SafariRecentTabs */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 281B60AA2FAEFEBF00A8BC91 /* Build configuration list for PBXNativeTarget "SafariRecentTabs" */;
+			buildConfigurationList = 2828B26E2FE507A4003ADA47 /* Build configuration list for PBXNativeTarget "SafariRecentTabs" */;
 			buildPhases = (
-				281B607D2FAEFEBE00A8BC91 /* Sources */,
-				281B607E2FAEFEBE00A8BC91 /* Frameworks */,
-				281B607F2FAEFEBE00A8BC91 /* Resources */,
-				281B60A92FAEFEBF00A8BC91 /* Embed Foundation Extensions */,
+				2828B2412FE507A3003ADA47 /* Sources */,
+				2828B2422FE507A3003ADA47 /* Frameworks */,
+				2828B2432FE507A3003ADA47 /* Resources */,
+				2828B26D2FE507A4003ADA47 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				281B609F2FAEFEBF00A8BC91 /* PBXTargetDependency */,
+				2828B2632FE507A4003ADA47 /* PBXTargetDependency */,
 			);
 			name = SafariRecentTabs;
 			packageProductDependencies = (
 			);
 			productName = SafariRecentTabs;
-			productReference = 281B60812FAEFEBE00A8BC91 /* SafariRecentTabs.app */;
+			productReference = 2828B2452FE507A3003ADA47 /* SafariRecentTabs.app */;
 			productType = "com.apple.product-type.application";
 		};
-		281B609B2FAEFEBF00A8BC91 /* SafariRecentTabs Extension */ = {
+		2828B25F2FE507A4003ADA47 /* SafariRecentTabs Extension */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 281B60A62FAEFEBF00A8BC91 /* Build configuration list for PBXNativeTarget "SafariRecentTabs Extension" */;
+			buildConfigurationList = 2828B26A2FE507A4003ADA47 /* Build configuration list for PBXNativeTarget "SafariRecentTabs Extension" */;
 			buildPhases = (
-				281B60982FAEFEBF00A8BC91 /* Sources */,
-				281B60992FAEFEBF00A8BC91 /* Frameworks */,
-				281B609A2FAEFEBF00A8BC91 /* Resources */,
+				2828B25C2FE507A4003ADA47 /* Sources */,
+				2828B25D2FE507A4003ADA47 /* Frameworks */,
+				2828B25E2FE507A4003ADA47 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -189,115 +189,115 @@
 			packageProductDependencies = (
 			);
 			productName = "SafariRecentTabs Extension";
-			productReference = 281B609C2FAEFEBF00A8BC91 /* SafariRecentTabs Extension.appex */;
+			productReference = 2828B2602FE507A4003ADA47 /* SafariRecentTabs Extension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		281B60792FAEFEBE00A8BC91 /* Project object */ = {
+		2828B23D2FE507A3003ADA47 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2640;
 				LastUpgradeCheck = 2640;
 				TargetAttributes = {
-					281B60802FAEFEBE00A8BC91 = {
+					2828B2442FE507A3003ADA47 = {
 						CreatedOnToolsVersion = 26.4.1;
 					};
-					281B609B2FAEFEBF00A8BC91 = {
+					2828B25F2FE507A4003ADA47 = {
 						CreatedOnToolsVersion = 26.4.1;
 					};
 				};
 			};
-			buildConfigurationList = 281B607C2FAEFEBE00A8BC91 /* Build configuration list for PBXProject "SafariRecentTabs" */;
+			buildConfigurationList = 2828B2402FE507A3003ADA47 /* Build configuration list for PBXProject "SafariRecentTabs" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
 			);
-			mainGroup = 281B60782FAEFEBE00A8BC91;
+			mainGroup = 2828B23C2FE507A3003ADA47;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 281B60822FAEFEBE00A8BC91 /* Products */;
+			productRefGroup = 2828B2462FE507A3003ADA47 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				281B60802FAEFEBE00A8BC91 /* SafariRecentTabs */,
-				281B609B2FAEFEBF00A8BC91 /* SafariRecentTabs Extension */,
+				2828B2442FE507A3003ADA47 /* SafariRecentTabs */,
+				2828B25F2FE507A4003ADA47 /* SafariRecentTabs Extension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		281B607F2FAEFEBE00A8BC91 /* Resources */ = {
+		2828B2432FE507A3003ADA47 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				281B608B2FAEFEBE00A8BC91 /* Icon.png in Resources */,
-				281B60942FAEFEBE00A8BC91 /* Main.storyboard in Resources */,
-				281B608F2FAEFEBE00A8BC91 /* Script.js in Resources */,
-				281B60892FAEFEBE00A8BC91 /* Main.html in Resources */,
-				281B60962FAEFEBF00A8BC91 /* Assets.xcassets in Resources */,
-				281B608D2FAEFEBE00A8BC91 /* Style.css in Resources */,
+				2828B24F2FE507A3003ADA47 /* Icon.png in Resources */,
+				2828B2582FE507A3003ADA47 /* Main.storyboard in Resources */,
+				2828B2532FE507A3003ADA47 /* Script.js in Resources */,
+				2828B24D2FE507A3003ADA47 /* Main.html in Resources */,
+				2828B25A2FE507A4003ADA47 /* Assets.xcassets in Resources */,
+				2828B2512FE507A3003ADA47 /* Style.css in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		281B609A2FAEFEBF00A8BC91 /* Resources */ = {
+		2828B25E2FE507A4003ADA47 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				281B60B22FAEFEBF00A8BC91 /* background in Resources */,
-				281B60B52FAEFEBF00A8BC91 /* overlay in Resources */,
-				281B60B42FAEFEBF00A8BC91 /* manifest.json in Resources */,
-				281B60B32FAEFEBF00A8BC91 /* popup in Resources */,
+				2828B2762FE507A4003ADA47 /* background in Resources */,
+				2828B2792FE507A4003ADA47 /* overlay in Resources */,
+				2828B2782FE507A4003ADA47 /* manifest.json in Resources */,
+				2828B2772FE507A4003ADA47 /* popup in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		281B607D2FAEFEBE00A8BC91 /* Sources */ = {
+		2828B2412FE507A3003ADA47 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				281B60912FAEFEBE00A8BC91 /* ViewController.swift in Sources */,
-				281B60852FAEFEBE00A8BC91 /* AppDelegate.swift in Sources */,
+				2828B2552FE507A3003ADA47 /* ViewController.swift in Sources */,
+				2828B2492FE507A3003ADA47 /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		281B60982FAEFEBF00A8BC91 /* Sources */ = {
+		2828B25C2FE507A4003ADA47 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				281B60A22FAEFEBF00A8BC91 /* SafariWebExtensionHandler.swift in Sources */,
+				2828B2662FE507A4003ADA47 /* SafariWebExtensionHandler.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		281B609F2FAEFEBF00A8BC91 /* PBXTargetDependency */ = {
+		2828B2632FE507A4003ADA47 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 281B609B2FAEFEBF00A8BC91 /* SafariRecentTabs Extension */;
-			targetProxy = 281B609E2FAEFEBF00A8BC91 /* PBXContainerItemProxy */;
+			target = 2828B25F2FE507A4003ADA47 /* SafariRecentTabs Extension */;
+			targetProxy = 2828B2622FE507A4003ADA47 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
-		281B60872FAEFEBE00A8BC91 /* Main.html */ = {
+		2828B24B2FE507A3003ADA47 /* Main.html */ = {
 			isa = PBXVariantGroup;
 			children = (
-				281B60882FAEFEBE00A8BC91 /* Base */,
+				2828B24C2FE507A3003ADA47 /* Base */,
 			);
 			name = Main.html;
 			sourceTree = "<group>";
 		};
-		281B60922FAEFEBE00A8BC91 /* Main.storyboard */ = {
+		2828B2562FE507A3003ADA47 /* Main.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (
-				281B60932FAEFEBE00A8BC91 /* Base */,
+				2828B2572FE507A3003ADA47 /* Base */,
 			);
 			name = Main.storyboard;
 			sourceTree = "<group>";
@@ -305,7 +305,7 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
-		281B60A42FAEFEBF00A8BC91 /* Debug */ = {
+		2828B2682FE507A4003ADA47 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -368,7 +368,7 @@
 			};
 			name = Debug;
 		};
-		281B60A52FAEFEBF00A8BC91 /* Release */ = {
+		2828B2692FE507A4003ADA47 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -423,7 +423,7 @@
 			};
 			name = Release;
 		};
-		281B60A72FAEFEBF00A8BC91 /* Debug */ = {
+		2828B26B2FE507A4003ADA47 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
@@ -457,7 +457,7 @@
 			};
 			name = Debug;
 		};
-		281B60A82FAEFEBF00A8BC91 /* Release */ = {
+		2828B26C2FE507A4003ADA47 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
@@ -491,7 +491,7 @@
 			};
 			name = Release;
 		};
-		281B60AB2FAEFEBF00A8BC91 /* Debug */ = {
+		2828B26F2FE507A4003ADA47 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -532,7 +532,7 @@
 			};
 			name = Debug;
 		};
-		281B60AC2FAEFEBF00A8BC91 /* Release */ = {
+		2828B2702FE507A4003ADA47 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -576,34 +576,34 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		281B607C2FAEFEBE00A8BC91 /* Build configuration list for PBXProject "SafariRecentTabs" */ = {
+		2828B2402FE507A3003ADA47 /* Build configuration list for PBXProject "SafariRecentTabs" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				281B60A42FAEFEBF00A8BC91 /* Debug */,
-				281B60A52FAEFEBF00A8BC91 /* Release */,
+				2828B2682FE507A4003ADA47 /* Debug */,
+				2828B2692FE507A4003ADA47 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		281B60A62FAEFEBF00A8BC91 /* Build configuration list for PBXNativeTarget "SafariRecentTabs Extension" */ = {
+		2828B26A2FE507A4003ADA47 /* Build configuration list for PBXNativeTarget "SafariRecentTabs Extension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				281B60A72FAEFEBF00A8BC91 /* Debug */,
-				281B60A82FAEFEBF00A8BC91 /* Release */,
+				2828B26B2FE507A4003ADA47 /* Debug */,
+				2828B26C2FE507A4003ADA47 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		281B60AA2FAEFEBF00A8BC91 /* Build configuration list for PBXNativeTarget "SafariRecentTabs" */ = {
+		2828B26E2FE507A4003ADA47 /* Build configuration list for PBXNativeTarget "SafariRecentTabs" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				281B60AB2FAEFEBF00A8BC91 /* Debug */,
-				281B60AC2FAEFEBF00A8BC91 /* Release */,
+				2828B26F2FE507A4003ADA47 /* Debug */,
+				2828B2702FE507A4003ADA47 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = 281B60792FAEFEBE00A8BC91 /* Project object */;
+	rootObject = 2828B23D2FE507A3003ADA47 /* Project object */;
 }

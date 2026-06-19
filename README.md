@@ -11,7 +11,7 @@ Safari Recent Tabs is a Safari Web Extension prototype for switching tabs by mos
 
 ## Shortcut note
 
-The extension ships with `Control+E` (`MacCtrl+E`) as the default command shortcut. Safari may reject or ignore some shortcuts that conflict with browser/system behavior. If that happens, open Safari extension settings and assign a compatible shortcut.
+The extension ships with `Control+E` (`MacCtrl+E`) as the default command shortcut. Safari already uses `Control+Tab` for next tab and `Control+Shift+Tab` for previous tab, so those conflict with extension commands. If needed, open Safari extension settings and assign a nearby alternative like `Control+R` or `Control+Y`.
 
 ## Test
 
@@ -31,4 +31,4 @@ The script runs tests first. If `xcrun safari-web-extension-converter` is availa
 
 ## Overlay behavior
 
-Using the command shortcut opens a chooser overlay on the current page. Press `Tab` repeatedly to cycle in MRU order, use `Shift+Tab` to reverse, then release `Tab` or `Shift` to activate the highlighted tab. Press `Escape` to dismiss.
+Using the command shortcut opens a chooser overlay on the current page. Hold `Control` and press `E` repeatedly to cycle in MRU order, then release `Control` to activate the highlighted tab. Press `Escape` to dismiss.
