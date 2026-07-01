@@ -1,6 +1,8 @@
 const extensionApi = typeof browser !== "undefined" ? browser : chrome;
 const tracker = SafariRecentTabs.createMruTracker({ limit: 5 });
 const storageKey = "recentTabsByWindow";
+const metadataStorageKey = "tabMetadataById";
+const metadataByTabId = new Map();
 let loadPromise = loadTrackerState();
 
 function callApi(target, methodName, ...args) {
@@ -45,10 +47,12 @@ async function loadTrackerState() {
   }
 
   try {
-    const stored = await callApi(extensionApi.storage.local, "get", storageKey);
+    const stored = await callApi(extensionApi.storage.local, "get", [storageKey, metadataStorageKey]);
     tracker.loadSnapshot(stored && stored[storageKey]);
+    loadMetadataSnapshot(stored && stored[metadataStorageKey]);
   } catch (_error) {
     tracker.loadSnapshot(null);
+    loadMetadataSnapshot(null);
   }
 }
 
@@ -58,7 +62,8 @@ async function saveTrackerState() {
   }
 
   await callApi(extensionApi.storage.local, "set", {
-    [storageKey]: tracker.snapshot()
+    [storageKey]: tracker.snapshot(),
+    [metadataStorageKey]: metadataSnapshot()
   });
 }
 
@@ -71,7 +76,64 @@ async function getActiveTab() {
   return tabs[0] || null;
 }
 
-async function getRecentTabsForCurrentWindow() {
+function normalizeMetadataValue(value) {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function rememberTabMetadata(tabId, metadata) {
+  if (!Number.isInteger(tabId) || !metadata || typeof metadata !== "object") {
+    return;
+  }
+
+  const cleanMetadata = {
+    title: normalizeMetadataValue(metadata.title),
+    favIconUrl: normalizeMetadataValue(metadata.favIconUrl)
+  };
+
+  if (!cleanMetadata.title && !cleanMetadata.favIconUrl) {
+    return;
+  }
+
+  const previousMetadata = metadataByTabId.get(tabId) || {};
+  metadataByTabId.set(tabId, {
+    title: cleanMetadata.title || previousMetadata.title || "",
+    favIconUrl: cleanMetadata.favIconUrl || previousMetadata.favIconUrl || ""
+  });
+}
+
+function getTabMetadata(tabId) {
+  return metadataByTabId.get(tabId) || null;
+}
+
+function metadataSnapshot() {
+  const output = {};
+  for (const [tabId, metadata] of metadataByTabId.entries()) {
+    output[String(tabId)] = {
+      title: metadata.title || "",
+      favIconUrl: metadata.favIconUrl || ""
+    };
+  }
+
+  return output;
+}
+
+function loadMetadataSnapshot(snapshotValue) {
+  metadataByTabId.clear();
+  if (!snapshotValue || typeof snapshotValue !== "object" || Array.isArray(snapshotValue)) {
+    return;
+  }
+
+  for (const [tabIdValue, metadata] of Object.entries(snapshotValue)) {
+    const tabId = Number(tabIdValue);
+    if (!Number.isInteger(tabId) || !metadata || typeof metadata !== "object") {
+      continue;
+    }
+
+    rememberTabMetadata(tabId, metadata);
+  }
+}
+
+async function getRecentTabsForCurrentWindow({ includeCurrentTab = false } = {}) {
   await withLoadedTracker();
   const activeTab = await getActiveTab();
   if (!activeTab) {
@@ -90,7 +152,9 @@ async function getRecentTabsForCurrentWindow() {
   return tracker.hydrateRecentTabs({
     windowId: activeTab.windowId,
     currentTabId: activeTab.id,
-    getTab: (tabId) => callApi(extensionApi.tabs, "get", tabId)
+    includeCurrentTab,
+    getTab: (tabId) => callApi(extensionApi.tabs, "get", tabId),
+    getMetadata: getTabMetadata
   });
 }
 
@@ -148,6 +212,7 @@ extensionApi.tabs.onActivated.addListener(async (activeInfo) => {
 extensionApi.tabs.onRemoved.addListener(async (tabId) => {
   await withLoadedTracker();
   tracker.removeTab(tabId);
+  metadataByTabId.delete(tabId);
   await saveTrackerState();
 });
 
@@ -163,6 +228,13 @@ extensionApi.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     return true;
   }
 
+  if (message.type === "getSwitcherTabs") {
+    getRecentTabsForCurrentWindow({ includeCurrentTab: true })
+      .then((tabs) => sendResponse({ tabs }))
+      .catch((error) => sendResponse({ error: error.message, tabs: [] }));
+    return true;
+  }
+
   if (message.type === "activateTab") {
     activateTab(message.tabId)
       .then(() => sendResponse({ ok: true }))
@@ -171,6 +243,18 @@ extensionApi.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         saveTrackerState();
         sendResponse({ ok: false, error: error.message });
       });
+    return true;
+  }
+
+  if (message.type === "rememberTabMetadata") {
+    const tabId = _sender && _sender.tab && _sender.tab.id;
+    withLoadedTracker()
+      .then(() => {
+        rememberTabMetadata(tabId, message.metadata);
+        return saveTrackerState();
+      })
+      .then(() => sendResponse({ ok: true }))
+      .catch((error) => sendResponse({ ok: false, error: error.message }));
     return true;
   }
 
@@ -194,13 +278,6 @@ if (extensionApi.commands && extensionApi.commands.onCommand) {
       return;
     }
 
-    try {
-      await callApi(extensionApi.tabs, "sendMessage", activeTab.id, {
-        type: "showRecentTabsOverlay",
-        tabs
-      });
-    } catch (_error) {
-      await activateTab(tabs[0].id);
-    }
+    await activateTab(tabs[0].id);
   });
 }

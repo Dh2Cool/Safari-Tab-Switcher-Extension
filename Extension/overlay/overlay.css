@@ -3,12 +3,12 @@
   inset: 0;
   z-index: 2147483647;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  padding-top: min(12vh, 96px);
-  background: rgba(14, 18, 28, 0.28);
-  backdrop-filter: blur(4px);
-  font: 14px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  padding: 24px;
+  background: rgba(20, 23, 31, 0.22);
+  backdrop-filter: blur(5px);
+  font: 13px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
 }
 
 #safari-recent-tabs-overlay * {
@@ -16,113 +16,121 @@
 }
 
 #safari-recent-tabs-panel {
-  width: min(760px, calc(100vw - 28px));
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(25, 28, 40, 0.9);
-  color: #f3f6ff;
-  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.36);
-}
-
-#safari-recent-tabs-header {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 12px;
-  color: #c3c9de;
-}
-
-#safari-recent-tabs-title {
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 700;
+  max-width: min(820px, calc(100vw - 32px));
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(28, 31, 39, 0.86);
+  color: #f7f8fb;
+  box-shadow: 0 28px 74px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(24px) saturate(1.15);
 }
 
 #safari-recent-tabs-list {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
   margin: 0;
-  padding: 8px;
+  padding: 18px;
   list-style: none;
 }
 
 .safari-recent-tabs-item {
-  width: 100%;
+  width: 132px;
+  min-width: 132px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 14px;
   background: transparent;
   color: inherit;
   display: grid;
-  grid-template-columns: 20px minmax(0, 1fr);
-  align-items: center;
+  grid-template-rows: 88px 18px;
   gap: 10px;
-  text-align: left;
-  padding: 10px;
+  padding: 0;
+  text-align: center;
+  cursor: default;
+  position: relative;
 }
 
-.safari-recent-tabs-item:hover,
-.safari-recent-tabs-item.is-selected {
-  background: rgba(121, 184, 255, 0.22);
+.safari-recent-tabs-item:focus {
+  outline: none;
+}
+
+.safari-recent-tabs-visual {
+  width: 132px;
+  height: 88px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(248, 250, 255, 0.96);
+  box-shadow: inset 0 0 0 1px rgba(21, 27, 42, 0.1);
+  transition: box-shadow 120ms ease, transform 120ms ease;
+}
+
+.safari-recent-tabs-visual.is-empty {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
 .safari-recent-tabs-favicon {
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  object-fit: contain;
 }
 
-.safari-recent-tabs-favicon.placeholder {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.safari-recent-tabs-text {
+.safari-recent-tabs-title {
   min-width: 0;
-}
-
-.safari-recent-tabs-line {
-  display: block;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 18px;
+  color: #f7f8fb;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.28);
 }
 
-.safari-recent-tabs-line.title {
-  font-size: 14px;
-  font-weight: 620;
+.safari-recent-tabs-item:hover .safari-recent-tabs-visual,
+.safari-recent-tabs-item.is-selected .safari-recent-tabs-visual {
+  box-shadow:
+    0 0 0 3px #5da2ff,
+    0 10px 24px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 1px rgba(21, 27, 42, 0.08);
+  transform: translateY(-1px);
 }
 
-.safari-recent-tabs-line.url {
-  margin-top: 2px;
-  font-size: 12px;
-  color: #b6c2e6;
-}
-
-@media (prefers-color-scheme: light) {
+@media (max-width: 560px) {
   #safari-recent-tabs-overlay {
-    background: rgba(48, 62, 92, 0.15);
+    padding: 16px;
   }
 
   #safari-recent-tabs-panel {
-    border: 1px solid rgba(24, 38, 70, 0.18);
-    background: rgba(255, 255, 255, 0.95);
-    color: #12203c;
+    max-width: calc(100vw - 24px);
   }
 
-  #safari-recent-tabs-header {
-    border-bottom: 1px solid rgba(18, 32, 60, 0.14);
-    color: #4c5d85;
+  #safari-recent-tabs-list {
+    gap: 10px;
+    padding: 14px;
   }
 
-  #safari-recent-tabs-title {
-    color: #12203c;
+  .safari-recent-tabs-item,
+  .safari-recent-tabs-visual {
+    width: 108px;
+    min-width: 108px;
   }
 
-  .safari-recent-tabs-item:hover,
-  .safari-recent-tabs-item.is-selected {
-    background: rgba(33, 131, 255, 0.16);
+  .safari-recent-tabs-item {
+    grid-template-rows: 72px 18px;
   }
 
-  .safari-recent-tabs-line.url {
-    color: #52638f;
+  .safari-recent-tabs-visual {
+    height: 72px;
+  }
+
+  .safari-recent-tabs-favicon {
+    width: 32px;
+    height: 32px;
   }
 }
