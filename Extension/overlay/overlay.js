@@ -6,13 +6,59 @@ let recentTabs = [];
 let keyHandler = null;
 let keyUpHandler = null;
 let cycleGestureActive = false;
+let openOverlayPromise = null;
+let shortcutControlReleased = false;
 
-function getHostname(url) {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch (_error) {
-    return url || "";
+function getDisplayTitle(tab) {
+  const title = typeof tab.displayTitle === "string" ? tab.displayTitle.trim() : "";
+  if (title) {
+    return title;
   }
+
+  const rawTitle = typeof tab.title === "string" ? tab.title.trim() : "";
+  return rawTitle || "Untitled";
+}
+
+function getPageFaviconUrl() {
+  const selectors = [
+    'link[rel~="icon"][href]',
+    'link[rel="shortcut icon"][href]',
+    'link[rel="apple-touch-icon"][href]',
+    'link[rel="apple-touch-icon-precomposed"][href]'
+  ];
+
+  for (const selector of selectors) {
+    const iconElement = document.querySelector(selector);
+    const href = iconElement && iconElement.getAttribute("href");
+    if (href) {
+      try {
+        return new URL(href, window.location.href).href;
+      } catch (_error) {
+        return "";
+      }
+    }
+  }
+
+  try {
+    const pageUrl = new URL(window.location.href);
+    if (pageUrl.protocol === "http:" || pageUrl.protocol === "https:") {
+      return `${pageUrl.origin}/favicon.ico`;
+    }
+  } catch (_error) {
+    return "";
+  }
+
+  return "";
+}
+
+function reportPageMetadata() {
+  sendRuntimeMessage({
+    type: "rememberTabMetadata",
+    metadata: {
+      title: document.title || "",
+      favIconUrl: getPageFaviconUrl()
+    }
+  }).catch(() => {});
 }
 
 function closeOverlay() {
@@ -37,21 +83,76 @@ function closeOverlay() {
 
 async function activateTab(tabId) {
   closeOverlay();
-  await extensionApi.runtime.sendMessage({ type: "activateTab", tabId });
+  await sendRuntimeMessage({ type: "activateTab", tabId });
 }
 
-function createFavicon(tab) {
+async function openOverlayFromShortcut() {
+  if (openOverlayPromise) {
+    return openOverlayPromise;
+  }
+
+  openOverlayPromise = sendRuntimeMessage({ type: "getSwitcherTabs" })
+    .then((response) => {
+      const tabs = response && Array.isArray(response.tabs) ? response.tabs : [];
+      if (!tabs.length) {
+        return;
+      }
+
+      if (shortcutControlReleased) {
+        activateTab(tabs[0].id);
+      } else {
+        showOverlay(tabs);
+      }
+    })
+    .catch(() => {})
+    .finally(() => {
+      openOverlayPromise = null;
+      shortcutControlReleased = false;
+    });
+
+  return openOverlayPromise;
+}
+
+function isCycleShortcut(event) {
+  return event.ctrlKey && (event.key === "`" || event.code === "Backquote");
+}
+
+function sendRuntimeMessage(message) {
+  if (typeof browser !== "undefined") {
+    return extensionApi.runtime.sendMessage(message);
+  }
+
+  return new Promise((resolve, reject) => {
+    extensionApi.runtime.sendMessage(message, (response) => {
+      const runtimeError = extensionApi.runtime && extensionApi.runtime.lastError;
+      if (runtimeError) {
+        reject(new Error(runtimeError.message));
+      } else {
+        resolve(response);
+      }
+    });
+  });
+}
+
+function createTabVisual(tab) {
+  const visual = document.createElement("span");
+  visual.className = "safari-recent-tabs-visual";
+
   if (!tab.favIconUrl) {
-    const placeholder = document.createElement("span");
-    placeholder.className = "safari-recent-tabs-favicon placeholder";
-    return placeholder;
+    visual.classList.add("is-empty");
+    return visual;
   }
 
   const image = document.createElement("img");
   image.className = "safari-recent-tabs-favicon";
   image.src = tab.favIconUrl;
   image.alt = "";
-  return image;
+  image.addEventListener("error", () => {
+    image.remove();
+    visual.classList.add("is-empty");
+  });
+  visual.append(image);
+  return visual;
 }
 
 function renderList() {
@@ -65,24 +166,20 @@ function renderList() {
   recentTabs.forEach((tab, index) => {
     const item = document.createElement("li");
     const button = document.createElement("button");
-    const text = document.createElement("span");
     const title = document.createElement("span");
-    const url = document.createElement("span");
 
     button.type = "button";
     button.className = `safari-recent-tabs-item${index === selectedIndex ? " is-selected" : ""}`;
+    if (tab.active) {
+      button.classList.add("is-current");
+    }
+    button.setAttribute("aria-label", getDisplayTitle(tab));
     button.addEventListener("click", () => activateTab(tab.id));
 
-    text.className = "safari-recent-tabs-text";
+    title.className = "safari-recent-tabs-title";
+    title.textContent = getDisplayTitle(tab);
 
-    title.className = "safari-recent-tabs-line title";
-    title.textContent = tab.title || getHostname(tab.url) || "Untitled";
-
-    url.className = "safari-recent-tabs-line url";
-    url.textContent = getHostname(tab.url);
-
-    text.append(title, url);
-    button.append(createFavicon(tab), text);
+    button.append(createTabVisual(tab), title);
     item.append(button);
     list.append(item);
   });
@@ -97,6 +194,11 @@ function moveSelection(delta) {
   renderList();
 }
 
+function getInitialSelectionIndex(tabs) {
+  const inactiveIndex = tabs.findIndex((tab) => !tab.active);
+  return inactiveIndex >= 0 ? inactiveIndex : 0;
+}
+
 function showOverlay(tabs) {
   closeOverlay();
 
@@ -105,16 +207,13 @@ function showOverlay(tabs) {
     return;
   }
 
-  selectedIndex = 0;
+  selectedIndex = getInitialSelectionIndex(recentTabs);
+  cycleGestureActive = true;
 
   const root = document.createElement("div");
   root.id = "safari-recent-tabs-overlay";
   root.innerHTML = `
     <section id="safari-recent-tabs-panel" role="dialog" aria-label="Recent tabs chooser">
-      <header id="safari-recent-tabs-header">
-        <strong id="safari-recent-tabs-title">Recent Tabs</strong>
-        <span>Hold Ctrl and tap E to cycle | Release Ctrl to switch | Esc closes</span>
-      </header>
       <ol id="safari-recent-tabs-list"></ol>
     </section>
   `;
@@ -133,21 +232,24 @@ function showOverlay(tabs) {
       return;
     }
 
-    const key = event.key.toLowerCase();
-    if (event.ctrlKey && key === "e") {
+    if (isCycleShortcut(event)) {
       event.preventDefault();
+      if (event.repeat) {
+        return;
+      }
+
       cycleGestureActive = true;
       moveSelection(event.shiftKey ? -1 : 1);
       return;
     }
 
-    if (event.key === "ArrowDown") {
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
       event.preventDefault();
       moveSelection(1);
       return;
     }
 
-    if (event.key === "ArrowUp") {
+    if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
       event.preventDefault();
       moveSelection(-1);
       return;
@@ -165,11 +267,6 @@ function showOverlay(tabs) {
       return;
     }
 
-    const shortcutIndex = Number.parseInt(event.key, 10) - 1;
-    if (Number.isInteger(shortcutIndex) && shortcutIndex >= 0 && shortcutIndex < recentTabs.length) {
-      event.preventDefault();
-      activateTab(recentTabs[shortcutIndex].id);
-    }
   };
 
   keyUpHandler = (event) => {
@@ -204,6 +301,48 @@ function cycleOrOpen(tabs) {
   cycleGestureActive = true;
   moveSelection(1);
 }
+
+document.addEventListener(
+  "keydown",
+  (event) => {
+    if (overlayRoot || !isCycleShortcut(event)) {
+      return;
+    }
+
+    event.preventDefault();
+    if (!event.repeat) {
+      shortcutControlReleased = false;
+      openOverlayFromShortcut();
+    }
+  },
+  true
+);
+
+document.addEventListener(
+  "keyup",
+  (event) => {
+    if (overlayRoot || !openOverlayPromise || event.key !== "Control") {
+      return;
+    }
+
+    event.preventDefault();
+    shortcutControlReleased = true;
+  },
+  true
+);
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", reportPageMetadata, { once: true });
+} else {
+  reportPageMetadata();
+}
+
+window.addEventListener("load", reportPageMetadata, { once: true });
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    reportPageMetadata();
+  }
+});
 
 extensionApi.runtime.onMessage.addListener((message) => {
   if (!message || message.type !== "showRecentTabsOverlay") {

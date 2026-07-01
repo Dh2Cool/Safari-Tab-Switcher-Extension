@@ -34,6 +34,19 @@ test("getRecentTabIds excludes the current tab and respects the limit", () => {
   assert.deepEqual(tracker.getRecentTabIds({ windowId: 1, currentTabId: 35 }), [34, 33, 32, 31]);
 });
 
+test("getRecentTabIds can put the current tab first for switcher overlays", () => {
+  const tracker = createMruTracker({ limit: 5 });
+
+  [301, 302, 303, 304].forEach((tabId) => {
+    tracker.recordActivation({ windowId: 1, tabId });
+  });
+
+  assert.deepEqual(
+    tracker.getRecentTabIds({ windowId: 1, currentTabId: 304, includeCurrentTab: true }),
+    [304, 303, 302, 301]
+  );
+});
+
 test("hydrateRecentTabs drops stale tabs and preserves MRU order", async () => {
   const tracker = createMruTracker({ limit: 5 });
 
@@ -62,6 +75,73 @@ test("hydrateRecentTabs drops stale tabs and preserves MRU order", async () => {
 
   assert.deepEqual(hydrated.map((tab) => tab.id), [41]);
   assert.deepEqual(tracker.getTabIdsForWindow(1), [43, 41]);
+});
+
+test("hydrateRecentTabs provides a display title fallback for overlay tiles", async () => {
+  const tracker = createMruTracker({ limit: 5 });
+  tracker.recordActivation({ windowId: 1, tabId: 101 });
+  tracker.recordActivation({ windowId: 1, tabId: 102 });
+  tracker.recordActivation({ windowId: 1, tabId: 103 });
+
+  const hydrated = await tracker.hydrateRecentTabs({
+    windowId: 1,
+    currentTabId: 103,
+    getTab: async (tabId) => {
+      const tabs = {
+        101: {
+          id: 101,
+          windowId: 1,
+          title: "",
+          url: "https://example.com/article",
+          favIconUrl: "",
+          active: false
+        },
+        102: {
+          id: 102,
+          windowId: 1,
+          title: "",
+          url: "",
+          favIconUrl: "",
+          active: false
+        }
+      };
+
+      return tabs[tabId];
+    }
+  });
+
+  assert.deepEqual(hydrated.map((tab) => tab.displayTitle), ["Untitled", "example.com"]);
+});
+
+test("hydrateRecentTabs uses page metadata and favicon fallback for overlay tiles", async () => {
+  const tracker = createMruTracker({ limit: 5 });
+  tracker.recordActivation({ windowId: 1, tabId: 201 });
+  tracker.recordActivation({ windowId: 1, tabId: 202 });
+  tracker.recordActivation({ windowId: 1, tabId: 203 });
+
+  const hydrated = await tracker.hydrateRecentTabs({
+    windowId: 1,
+    currentTabId: 203,
+    getMetadata: (tabId) => ({
+      201: {
+        title: "Metadata title",
+        favIconUrl: "https://example.com/custom-icon.png"
+      }
+    })[tabId],
+    getTab: async (tabId) => ({
+      id: tabId,
+      windowId: 1,
+      title: "",
+      url: tabId === 201 ? "https://example.com/path" : "https://fallback.test/page",
+      favIconUrl: "",
+      active: false
+    })
+  });
+
+  assert.equal(hydrated[0].displayTitle, "fallback.test");
+  assert.equal(hydrated[0].favIconUrl, "https://fallback.test/favicon.ico");
+  assert.equal(hydrated[1].displayTitle, "Metadata title");
+  assert.equal(hydrated[1].favIconUrl, "https://example.com/custom-icon.png");
 });
 
 test("snapshot and loadSnapshot round-trip tracked windows", () => {

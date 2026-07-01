@@ -65,11 +65,70 @@
       return [...getList(windowId)];
     }
 
-    function getRecentTabIds({ windowId, currentTabId } = {}) {
+    function getRecentTabIds({ windowId, currentTabId, includeCurrentTab = false } = {}) {
       const normalizedCurrentTabId = normalizeId(currentTabId);
-      return getTabIdsForWindow(windowId)
-        .filter((tabId) => normalizedCurrentTabId === null || tabId !== normalizedCurrentTabId)
-        .slice(0, limit);
+      const tabIds = getTabIdsForWindow(windowId);
+      if (normalizedCurrentTabId === null || !includeCurrentTab) {
+        return tabIds
+          .filter((tabId) => normalizedCurrentTabId === null || tabId !== normalizedCurrentTabId)
+          .slice(0, limit);
+      }
+
+      const withoutCurrent = tabIds.filter((tabId) => tabId !== normalizedCurrentTabId);
+      if (!tabIds.includes(normalizedCurrentTabId)) {
+        return withoutCurrent.slice(0, limit);
+      }
+
+      return [normalizedCurrentTabId, ...withoutCurrent].slice(0, limit);
+    }
+
+    function getHostname(url) {
+      try {
+        return new URL(url).hostname.replace(/^www\./, "");
+      } catch (_error) {
+        return "";
+      }
+    }
+
+    function getOriginFaviconUrl(url) {
+      try {
+        const parsedUrl = new URL(url);
+        if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
+          return "";
+        }
+
+        return `${parsedUrl.origin}/favicon.ico`;
+      } catch (_error) {
+        return "";
+      }
+    }
+
+    function getDisplayTitle(tab, metadata) {
+      const title = typeof tab.title === "string" ? tab.title.trim() : "";
+      if (title) {
+        return title;
+      }
+
+      const metadataTitle = metadata && typeof metadata.title === "string" ? metadata.title.trim() : "";
+      if (metadataTitle) {
+        return metadataTitle;
+      }
+
+      return getHostname(tab.url) || "Untitled";
+    }
+
+    function getDisplayFaviconUrl(tab, metadata) {
+      const tabIcon = typeof tab.favIconUrl === "string" ? tab.favIconUrl.trim() : "";
+      if (tabIcon) {
+        return tabIcon;
+      }
+
+      const metadataIcon = metadata && typeof metadata.favIconUrl === "string" ? metadata.favIconUrl.trim() : "";
+      if (metadataIcon) {
+        return metadataIcon;
+      }
+
+      return getOriginFaviconUrl(tab.url);
     }
 
     function snapshot() {
@@ -103,22 +162,24 @@
       }
     }
 
-    async function hydrateRecentTabs({ windowId, currentTabId, getTab }) {
+    async function hydrateRecentTabs({ windowId, currentTabId, includeCurrentTab = false, getTab, getMetadata }) {
       if (typeof getTab !== "function") {
         throw new TypeError("hydrateRecentTabs requires getTab");
       }
 
       const tabs = [];
-      for (const tabId of getRecentTabIds({ windowId, currentTabId })) {
+      for (const tabId of getRecentTabIds({ windowId, currentTabId, includeCurrentTab })) {
         try {
           const tab = await getTab(tabId);
           if (tab && tab.id === tabId) {
+            const metadata = typeof getMetadata === "function" ? getMetadata(tabId) : null;
             tabs.push({
               id: tab.id,
               windowId: tab.windowId,
               title: tab.title || "",
+              displayTitle: getDisplayTitle(tab, metadata),
               url: tab.url || "",
-              favIconUrl: tab.favIconUrl || "",
+              favIconUrl: getDisplayFaviconUrl(tab, metadata),
               active: Boolean(tab.active)
             });
           }

@@ -16,7 +16,7 @@
       "matches": ["<all_urls>"],
       "css": ["overlay/overlay.css"],
       "js": ["overlay/overlay.js"],
-      "run_at": "document_idle"
+      "run_at": "document_start"
     }
   ],
   "browser_action": {
@@ -25,9 +25,6 @@
   },
   "commands": {
     "show-recent-tabs": {
-      "suggested_key": {
-        "mac": "MacCtrl+E"
-      },
       "description": "Show recent Safari tabs"
     }
   }
